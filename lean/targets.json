@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-235919-9099-ZhangTianSteinerDiameterBoundByAnchoredRadiusInTrees",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a nonempty vertex set $S$ in $T$, let $d_T(S)$ be the minimum number of edges in a connected subgraph of $T$ whose vertex set contains $S$. Define the Steiner $k$-diameter by\n$$\n\\varepsilon_k(v;T)\n= \\max_{\\substack{v\\in S\\subseteq V(T)\\\\ |S|=k}} d_T(S),\n\\qquad\n\\operatorname{Sd}_k(T) = \\max_{v\\in V(T)}\\varepsilon_k(v;T).\n$$\nFor an anchor set $B\\subseteq V(T)$ with $|B|=k'$, define its Steiner eccentricity and the Steiner $(k,k')$-radius by\n$$\n\\varepsilon_{k,k'}(B;T)\n= \\max_{\\substack{B\\subseteq S\\subseteq V(T)\\\\ |S|=k}} d_T(S),\n\\qquad\n\\operatorname{Sr}_{k,k'}(T)\n= \\min_{\\substack{B\\subseteq V(T)\\\\ |B|=k'}} \\varepsilon_{k,k'}(B;T).\n$$\nZhang and Tian conjectured that every tree with the stated parameters satisfies\n$$\n\\operatorname{Sd}_k(T) \\le\n\\frac{k}{k-k'}\\operatorname{Sr}_{k,k'}(T) - \\frac{k'(k'-1)}{k-k'}.\n$$",
+          "title": "Zhang–Tian Conjecture 5.1 on Steiner Diameter and Radius of Trees",
+          "value": "The bound extends the single-anchor diameter–radius inequality to anchor sets of every admissible size. Its positive additive correction for two or more anchors strengthens the paper’s general multiplicative bound."
+        },
+        "zh": {
+          "statement": "对树 $T$ 的非空顶点集 $S$，令 $d_T(S)$ 为顶点集包含 $S$ 的连通子图的最少边数。Steiner $k$-直径定义为\n$$\n\\varepsilon_k(v;T)\n= \\max_{\\substack{v\\in S\\subseteq V(T)\\\\ |S|=k}} d_T(S),\n\\qquad\n\\operatorname{Sd}_k(T) = \\max_{v\\in V(T)}\\varepsilon_k(v;T).\n$$\n对满足 $|B|=k'$ 的锚点集 $B\\subseteq V(T)$，定义其 Steiner 离心率和 Steiner $(k,k')$-半径\n$$\n\\varepsilon_{k,k'}(B;T)\n= \\max_{\\substack{B\\subseteq S\\subseteq V(T)\\\\ |S|=k}} d_T(S),\n\\qquad\n\\operatorname{Sr}_{k,k'}(T)\n= \\min_{\\substack{B\\subseteq V(T)\\\\ |B|=k'}} \\varepsilon_{k,k'}(B;T).\n$$\nZhang 与 Tian 猜想，每棵满足条件的树都满足\n$$\n\\operatorname{Sd}_k(T) \\le\n\\frac{k}{k-k'}\\operatorname{Sr}_{k,k'}(T) - \\frac{k'(k'-1)}{k-k'}.\n$$",
+          "title": "Zhang 与 Tian 关于树的 Steiner 直径与半径的猜想 5.1",
+          "value": "该上界把单个锚点时的直径与半径不等式推广到所有允许的锚点集大小。锚点数至少为二时，正的减项加强了原论文的一般乘法上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Qingnan Zhang",
+          "Yingzhi Tian"
+        ],
+        "locator": "Conjecture 5.1, Section 5, page 14 of arXiv:2511.22492v1",
+        "path": "README.md",
+        "prior_credit": "Chartrand, Oellermann, Tian and Zou established the tree bound for a single anchor. Li, Zeng, Pan and Li introduced the anchored eccentricity used here. Zhang and Tian proved the corrected bound for anchor sets of size two and three in Theorems 4.4 and 4.6.",
+        "revision": "d1d0d590e09d4d03ffa669bde1a729ea98b6d7e1",
+        "sha256": "344448bfcf55c55cd55436ca75ea68656794ed5e4160f343023be0184663cde4"
+      },
+      "state": "preparing",
+      "target_digest": "90c7d5d520b7c2954580b76e99d9da81bf2c7945b39acfb8f672fd0f27057bc1"
+    }
+  }
 }
