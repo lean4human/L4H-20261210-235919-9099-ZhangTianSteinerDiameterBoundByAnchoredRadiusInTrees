@@ -24,6 +24,30 @@
           "value": "该上界把单个锚点时的直径与半径不等式推广到所有允许的锚点集大小。锚点数至少为二时，正的减项加强了原论文的一般乘法上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The terminal count may equal three or the tree order. A single anchor remains admissible and makes the correction vanish. The largest admissible anchor count is one less than the terminal count and gives denominator one.",
+        "correspondence": {
+          "conclusion": "The diameter is at most the anchored radius times the terminal count divided by the difference of the two counts, less the anchor count times its predecessor divided by that same difference.",
+          "correspondence": "The vertex type has the source order as its finite cardinality. The finite sets encode vertex subsets, the local definitions give exactly the five source extrema, and the casts implement the source fractions over the rationals.",
+          "definitions": "The distance minimizes connected terminal-containing subgraph edge counts. The diameter maximizes vertex eccentricities. The anchored radius minimizes anchored eccentricities, each of which maximizes distance over all terminal sets extending that anchor.",
+          "hypotheses": "The finite simple graph is a tree. Its order is at least the terminal count, the terminal count is at least three, and the anchor count is positive and strictly smaller than the terminal count.",
+          "reviewer": "site-review-2oBr6LcbPCfMQjOad1VlRdbnAwyOvEanBs_pt7rTXYc",
+          "scope": "The target covers the full conjectured inequality. The nearby earlier results about single anchors, the two and three anchor cases, and their equality examples have the separate scopes stated in the paper.",
+          "source_statement": "Zhang and Tian, arXiv version one, Section 5, page 14, explicitly state Conjecture 5.1 for all trees of the stated orders and all admissible parameters. The argument uses the definitions on page 2."
+        },
+        "dependencies": "The mathematical definitions are in Section 1, page 2, and the proposition is in Section 5, page 14. The frozen Lean file imports Mathlib and defines the quantities locally. The separate proof citation is the fixed Trureturing theorem covering the same proposition.",
+        "domains": "Finite vertex types carry decidable equality to form finite subsets. Simple graphs and the tree predicate supply a finite, connected, acyclic graph. The inequalities make both counts positive, so natural numbers capture the integer parameter range exactly.",
+        "evidence": {
+          "audit_sha256": "6f0ebf0d39406793b7d72aa71082179e2edd9ea1080a5ebdb17ce1ade2ec7504",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1b7967df592f2a2eef27011eae7894249705bbadc20adcf1800a867b1416d787"
+        },
+        "nonvacuity": "A tree of each admissible order exists, for example a path. Each vertex singleton and each admissible anchor set extends to a terminal set of the required size. The full tree is an available connected subgraph and all the extremum families are finite and nonempty.",
+        "preparer": "site-publication-d1d0d590e09d4d03ffa669bde1a729ea98b6d7e1",
+        "reviewer": "site-review-2oBr6LcbPCfMQjOad1VlRdbnAwyOvEanBs_pt7rTXYc",
+        "source_sha256": "344448bfcf55c55cd55436ca75ea68656794ed5e4160f343023be0184663cde4",
+        "target_digest": "90c7d5d520b7c2954580b76e99d9da81bf2c7945b39acfb8f672fd0f27057bc1"
+      },
       "source": {
         "authors": [
           "Qingnan Zhang",
@@ -35,7 +59,7 @@
         "revision": "d1d0d590e09d4d03ffa669bde1a729ea98b6d7e1",
         "sha256": "344448bfcf55c55cd55436ca75ea68656794ed5e4160f343023be0184663cde4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "90c7d5d520b7c2954580b76e99d9da81bf2c7945b39acfb8f672fd0f27057bc1"
     }
   }
