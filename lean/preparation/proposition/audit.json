@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equality of the terminal count and order, three terminals, one anchor, and one fewer anchor than terminals are all allowed whenever the other inequalities hold.",
+      "clause": "tree_and_parameters",
+      "conclusion": "These hypotheses restrict the one universal diameter upper bound. All admitted trees and both size parameters remain universally quantified.",
+      "definitions": "SimpleGraph gives a simple graph and IsTree enforces connectedness and acyclicity. Fintype and DecidableEq provide finite enumeration and equality on vertices.",
+      "dependencies": "The domain uses the finite vertex and simple graph notions from Mathlib and the convention on finite simple connected graphs in Section 1 of the paper.",
+      "hypotheses": "The implications encode the tree predicate, the upper bound by the number of vertices, the lower bound of three terminals, and a positive anchor count below the terminal count.",
+      "nonvacuity": "For every admissible pair of counts and every order at least the terminal count, a path of that order is a finite simple tree meeting the hypotheses.",
+      "quantifiers": "The paper quantifies over every tree of order n and every pair of integers satisfying the size limits. The vertex type and its finite cardinality quantify over precisely those orders.",
+      "scope_and_credit": "This is the domain of Zhang and Tian’s Conjecture 5.1 on page 14. Decidable equality is available for a finite vertex type and adds no mathematical restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A terminal set containing every vertex may use the whole tree. A singleton has the connected one-vertex subgraph with zero edges if the distance is considered on that input.",
+      "clause": "steiner_distance",
+      "conclusion": "The operator returns the minimum edge count of a connected subgraph spanning the terminals, allowing additional vertices as in the source.",
+      "definitions": "The natural infimum is taken over numbers realized as the cardinality of the subgraph edge set. Inclusion is tested against the subgraph vertex set.",
+      "dependencies": "This is the connected-subgraph definition from Section 1, page 2, using Mathlib connectedness, set inclusion, edge cardinality and natural infimum.",
+      "hypotheses": "The host is a finite tree and the evaluated terminal sets have the prescribed size of at least three. The distance also agrees with the manuscript for any nonempty terminal set in that tree.",
+      "nonvacuity": "The entire host tree is an admissible connected subgraph for any terminal set, and subgraph edge counts are natural numbers bounded by the host edge count.",
+      "quantifiers": "For every terminal set evaluated by the enclosing extrema, the definition ranges over all connected subgraphs containing that terminal set.",
+      "scope_and_credit": "The distance convention is credited on page 2 to Chartrand, Oellermann, Tian and Zou and is used in Zhang and Tian’s full conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the terminal count equals the tree order, the whole vertex set is the unique candidate. The lower endpoint of three terminals still allows extensions of a singleton.",
+      "clause": "vertex_eccentricity",
+      "conclusion": "The resulting value is the largest Steiner distance of a terminal set containing the fixed vertex, matching the source vertex eccentricity.",
+      "definitions": "The natural supremum is taken over Steiner distances of the eligible terminal sets. The vertex membership and terminal cardinality are separate conjuncts.",
+      "dependencies": "This clause uses the local Steiner distance, finite vertex subsets, membership, cardinality, and natural supremum. These implement the formula from page 2.",
+      "hypotheses": "The tree and terminal count bounds come from the surrounding implication. The vertex belongs to the vertex type and so can be included in an admissible terminal set.",
+      "nonvacuity": "The fixed vertex singleton can be extended to the required cardinality because the vertex type has at least that many vertices. The family of finite subsets is finite.",
+      "quantifiers": "For each vertex, the existential range over finite terminal sets represents exactly all size-prescribed subsets containing that particular vertex.",
+      "scope_and_credit": "It records the vertex-based eccentricity used in Zhang and Tian’s definitions and supplies the inner maximization in their Steiner diameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At full vertex cardinality all vertex eccentricities use the same terminal set. No choice of a center or special vertex is imposed.",
+      "clause": "steiner_diameter",
+      "conclusion": "The diameter is a maximum, and it is the entire left side of the bound after coercion to the rationals.",
+      "definitions": "The set in the natural supremum comprises exactly all realized vertex eccentricities, so its maximum is the Steiner diameter on page 2.",
+      "dependencies": "The outer natural supremum depends on the local vertex eccentricity. No alternate notion such as the classical two-point graph diameter is used.",
+      "hypotheses": "The order is at least the terminal count and that count at least three, so the finite tree has vertices and each eccentricity is defined on a nonempty family.",
+      "nonvacuity": "There is a nonempty finite set of vertex eccentricities because the carrier has at least three vertices and is finite.",
+      "quantifiers": "The outer extremum ranges over every vertex of the tree. For each vertex it uses the eccentricity over terminal sets containing that vertex.",
+      "scope_and_credit": "Section 1, page 2 supplies this diameter definition. The unrestricted tree diameter of the specified terminal count is the quantity bounded in Conjecture 5.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a one-element anchor, containing the anchor is vertex membership. For an anchor of size one less than the terminal count, the extension adds one vertex.",
+      "clause": "anchored_eccentricity",
+      "conclusion": "This returns the maximum distance over terminal sets extending the anchor. The cardinality restriction on the anchor itself is applied by the radius definition.",
+      "definitions": "The natural supremum ranges over Steiner distances with subset inclusion between the anchor and terminal sets and an exact terminal cardinality.",
+      "dependencies": "The operator uses only the local Steiner distance, finite-set inclusion and cardinality, and the supremum on natural numbers. It implements the page 2 definition.",
+      "hypotheses": "When used in the radius, the anchor has positive cardinality strictly below the terminal count, which in turn is at most the number of vertices.",
+      "nonvacuity": "Every anchor of the required cardinality has a terminal-size extension because there are enough vertices, and there are finitely many possible extensions.",
+      "quantifiers": "For any anchor used by the radius, the maximum ranges over all terminal sets of the given size containing the entire anchor set.",
+      "scope_and_credit": "Zhang and Tian credit Li, Zeng, Pan and Li for this notion on page 2. Its use in the tree bound is part of Conjecture 5.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-anchor endpoint yields the ordinary Steiner radius. The endpoint with one fewer anchor than terminals still admits anchor sets of the required size.",
+      "clause": "anchored_radius",
+      "conclusion": "This is the minimum of the worst-case Steiner distances for a fixed anchor size. Its rational cast supplies the radius on the right side.",
+      "definitions": "The natural infimum of the realized anchored eccentricities gives exactly the radius defined on page 2. The condition on anchor cardinality is inside its range.",
+      "dependencies": "The local anchored eccentricity and finite-set cardinality determine the radius via natural infimum, as in Section 1, page 2.",
+      "hypotheses": "The anchor count is positive, smaller than the terminal count, and thus at most the cardinality of the finite vertex type.",
+      "nonvacuity": "An anchor of the prescribed size exists, every such anchor has a terminal-set extension, and finiteness guarantees attainment of the minimum.",
+      "quantifiers": "The minimization ranges over every anchor subset with the prescribed anchor count. Each anchor contributes its own maximum over extending terminal sets.",
+      "scope_and_credit": "The page 2 notation for the Steiner radius with two parameters is used in the full upper bound on page 14, with the anchor cardinality corresponding to the second parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single anchor makes the subtracted term zero. The largest allowed anchor count gives denominator one. These endpoints retain the same upper-bound direction.",
+      "clause": "rational_upper_bound",
+      "conclusion": "The diameter is on the left of a non-strict upper bound. The right side is the radius times the terminal count divided by the count difference, minus the anchor count times its predecessor divided by the same difference.",
+      "definitions": "The diameter and anchored radius are the preceding natural-valued extrema. The counts and both extrema are coerced to rationals before the fractional calculation.",
+      "dependencies": "The source bound uses the page 2 extrema. The frozen target uses Mathlib throughout, and the fixed upstream result supplies a separate proof of the positive proposition.",
+      "hypotheses": "The denominator is the terminal count minus the anchor count, strictly positive by the strict parameter inequality and hence nonzero in the rationals.",
+      "nonvacuity": "All the extremum families have witnesses and the denominator is positive on the full stated domain, so the bound compares substantive finite quantities.",
+      "quantifiers": "The inequality holds under the stated hypotheses for an arbitrary finite simple tree, terminal count and anchor count, using the extrema over all eligible sets.",
+      "scope_and_credit": "The corrected inequality in full generality is Zhang and Tian’s open conjecture in the cited version. Theorems 4.4 and 4.6 treat two and three anchors, and the later Trureturing result covers all admissible anchors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1b7967df592f2a2eef27011eae7894249705bbadc20adcf1800a867b1416d787",
+  "repository": "lean4human/L4H-20261210-235919-9099-ZhangTianSteinerDiameterBoundByAnchoredRadiusInTrees",
+  "reviewer_operation": "site-review-2oBr6LcbPCfMQjOad1VlRdbnAwyOvEanBs_pt7rTXYc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 5, page 14 of arXiv version one states one universal inequality after the hypotheses on tree order, terminal count and anchor count. Section 1, page 2 defines the distance, the two eccentricities, the diameter and the anchored radius. The seven anchors cover the domain, each of these five definitions, and the complete bound, including its subtracted term and its non-strict direction. The fixed README presents those statements and the fixed Lean definition encodes them at the same scope. The paper’s single-anchor result and its two- and three-anchor theorems are distinct cases, with no equality classification requested in Conjecture 5.1. The archived Trureturing theorem proves the full inequality.",
+  "source_digest": "344448bfcf55c55cd55436ca75ea68656794ed5e4160f343023be0184663cde4",
+  "target_id": "proposition"
+}
